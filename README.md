@@ -1021,7 +1021,7 @@ GTA-V-Android-Port/
 └── .github/
     ├── ISSUE_TEMPLATE/
     └── workflows
-```/
+```
 
 ---
 
@@ -1193,7 +1193,7 @@ No claim of universal Android compatibility or guaranteed gameplay performance i
 
 ---
 
-## Project Philosophy
+**Project Philosophy**
 
 Build for mobile. Optimize for real hardware. Design for compatibility. Validate everything.
 
