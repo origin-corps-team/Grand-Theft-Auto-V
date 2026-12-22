@@ -6,9 +6,9 @@ This project follows a development-oriented changelog structure inspired by Keep
 
 The project has not yet established a verified public release history. Therefore, this file begins with the initial development baseline rather than claiming completed features.
 
-[Unreleased]
+## [Unreleased]
 
-Added
+### Added
 
 - Initial project documentation structure.
 - Project vision and technical objectives.
@@ -27,7 +27,7 @@ Added
 - Security policy.
 - Changelog documentation.
 
-Planned
+### Planned
 
 - Android runtime foundation.
 - Hardware capability detection.
@@ -41,21 +41,21 @@ Planned
 - Performance benchmarking.
 - Multi-device compatibility testing.
 
-Changed
+### Changed
 
 - Initial documentation baseline established.
 
-Fixed
+### Fixed
 
 - No verified software fixes recorded yet.
 
-Security
+### Security
 
 - Initial security reporting and integrity guidelines documented.
 
 ---
 
-Release History
+## Release History
 
 No official software releases have been documented yet.
 
@@ -71,7 +71,7 @@ Future entries should include:
 
 ---
 
-Changelog Guidelines
+## Changelog Guidelines
 
 Changes should be categorized as follows:
 
