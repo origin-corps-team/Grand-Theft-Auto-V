@@ -614,7 +614,7 @@ User configuration should persist across application restarts.
 
 **Example configuration structure:**
 
-```
+```json
 {
   "selected_pack": "pack_1",
   "layout": {
@@ -1020,7 +1020,7 @@ GTA-V-Android-Port/
 │
 └── .github/
     ├── ISSUE_TEMPLATE/
-    └── workflows
+    └── workflows/
 ```
 
 ---
