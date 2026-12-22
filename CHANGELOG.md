@@ -10,7 +10,7 @@ The project has not yet established a verified public release history. Therefore
 
 ### Added
 
-- Initial project documentation structure.
+- Initial project documentation structure, including the README, contribution guide, security policy, and changelog.
 - Project vision and technical objectives.
 - Proposed Android platform architecture.
 - Hardware compatibility strategy.
@@ -43,7 +43,7 @@ The project has not yet established a verified public release history. Therefore
 
 ### Changed
 
-- Initial documentation baseline established.
+- Reformatted the project documentation with consistent Markdown headings, lists, tables, and links.
 
 ### Fixed
 
