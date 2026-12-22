@@ -20,7 +20,9 @@ Security support will be established as official releases become available.
 
 ## Reporting a Vulnerability
 
-If you discover a potential security vulnerability, please report it privately rather than publishing exploit details in a public issue.
+If you discover a potential security vulnerability, report it privately rather than publishing exploit details in a public issue.
+
+If GitHub private vulnerability reporting is enabled for this repository, use the **Report a vulnerability** option in the repository's Security tab. If that option is unavailable, contact the maintainers through an already-established private channel. Do not post sensitive vulnerability details publicly. Maintainers should enable a private reporting route before inviting security reports.
 
 Include:
 
