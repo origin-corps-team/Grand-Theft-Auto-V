@@ -1,4 +1,4 @@
-Contributing to GTA V Android Port
+# Contributing to GTA V Android Port
 
 Thank you for your interest in contributing to GTA V Android Port!
 
