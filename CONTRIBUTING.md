@@ -6,25 +6,25 @@ This project aims to develop an independent, mobile-oriented GTA V Android port 
 
 Contributions are welcome across development, documentation, testing, optimization, and compatibility research.
 
-Table of Contents
+## Table of Contents
 
-- "Project Goals" (#project-goals)
-- "Areas of Contribution" (#areas-of-contribution)
-- "Before Contributing" (#before-contributing)
-- "Development Guidelines" (#development-guidelines)
-- "Code Quality" (#code-quality)
-- "Testing Requirements" (#testing-requirements)
-- "Performance Contributions" (#performance-contributions)
-- "HUD Contributions" (#hud-contributions)
-- "Documentation" (#documentation)
-- "Pull Request Process" (#pull-request-process)
-- "Issue Reporting" (#issue-reporting)
-- "Licensing" (#licensing)
-- "Code of Conduct" (#code-of-conduct)
+- [Project Goals](#project-goals)
+- [Areas of Contribution](#areas-of-contribution)
+- [Before Contributing](#before-contributing)
+- [Development Guidelines](#development-guidelines)
+- [Code Quality](#code-quality)
+- [Testing Requirements](#testing-requirements)
+- [Performance Contributions](#performance-contributions)
+- [HUD Contributions](#hud-contributions)
+- [Documentation](#documentation)
+- [Pull Request Process](#pull-request-process)
+- [Issue Reporting](#issue-reporting)
+- [Licensing](#licensing)
+- [Code of Conduct](#code-of-conduct)
 
 ---
 
-Project Goals
+## Project Goals
 
 Contributions should support one or more of the following objectives:
 
@@ -39,9 +39,9 @@ Contributions should support one or more of the following objectives:
 - Stability and reliability.
 - Developer documentation.
 
-Areas of Contribution
+## Areas of Contribution
 
-1. Android Platform
+### 1. Android Platform
 
 - Android lifecycle integration.
 - Platform compatibility.
@@ -50,7 +50,7 @@ Areas of Contribution
 - Display handling.
 - Android-specific debugging.
 
-2. Performance Engineering
+### 2. Performance Engineering
 
 - CPU profiling.
 - GPU profiling.
@@ -59,7 +59,7 @@ Areas of Contribution
 - Frame-time analysis.
 - Thermal behavior analysis.
 
-3. Graphics
+### 3. Graphics
 
 - Graphics backend integration.
 - Texture management.
@@ -67,7 +67,7 @@ Areas of Contribution
 - Display scaling.
 - Rendering diagnostics.
 
-4. Input System
+### 4. Input System
 
 - Touch input processing.
 - Multi-touch support.
@@ -75,7 +75,7 @@ Areas of Contribution
 - Control customization.
 - Input responsiveness.
 
-5. HUD Development
+### 5. HUD Development
 
 The project includes two independent HUD packs sharing a common control system.
 
@@ -91,7 +91,7 @@ Contributions may involve:
 
 The two HUD packs must retain their independent visual designs and default layouts.
 
-6. Documentation and Testing
+### 6. Documentation and Testing
 
 - Technical documentation.
 - Architecture documentation.
@@ -100,7 +100,7 @@ The two HUD packs must retain their independent visual designs and default layou
 - Test coverage.
 - Bug reproduction instructions.
 
-Before Contributing
+## Before Contributing
 
 Before starting work:
 
@@ -110,7 +110,7 @@ Before starting work:
 4. Avoid duplicating existing work.
 5. Discuss substantial architectural changes before implementation.
 
-Development Guidelines
+## Development Guidelines
 
 - Keep changes focused.
 - Prefer modular implementations.
@@ -120,7 +120,7 @@ Development Guidelines
 - Document platform-specific behavior.
 - Avoid claiming compatibility without testing.
 
-Code Quality
+## Code Quality
 
 Contributions should:
 
@@ -132,7 +132,7 @@ Contributions should:
 - Avoid hardcoded device-specific behavior unless justified.
 - Include comments where implementation decisions require explanation.
 
-Testing Requirements
+## Testing Requirements
 
 Test relevant functionality before submitting changes.
 
@@ -148,7 +148,7 @@ Depending on the change, testing may include:
 
 Include the device and Android version when reporting device-specific results.
 
-Performance Contributions
+## Performance Contributions
 
 Performance claims must be supported by measurable results.
 
@@ -163,7 +163,7 @@ When possible, include:
 
 Do not submit fabricated or estimated benchmark results as measured results.
 
-HUD Contributions
+## HUD Contributions
 
 HUD changes must preserve the distinction between visual design and control functionality.
 
@@ -178,7 +178,7 @@ Changes should account for:
 - Default layouts.
 - Configuration persistence.
 
-Documentation
+## Documentation
 
 Documentation contributions should be technically accurate and reflect the actual implementation.
 
@@ -189,7 +189,7 @@ Clearly distinguish between:
 - Planned functionality.
 - Unsupported functionality.
 
-Pull Request Process
+## Pull Request Process
 
 1. Create a dedicated branch.
 2. Implement the proposed changes.
@@ -213,7 +213,7 @@ A useful pull request should contain:
 
 Avoid combining unrelated changes in a single pull request.
 
-Issue Reporting
+## Issue Reporting
 
 When reporting a bug, provide:
 
@@ -227,13 +227,13 @@ When reporting a bug, provide:
 
 Never include passwords, private credentials, or sensitive personal information in issue reports.
 
-Licensing
+## Licensing
 
 By contributing, you agree that your contributions may be distributed under the license governing the applicable project files.
 
 Do not submit proprietary third-party materials or assets without appropriate authorization.
 
-Code of Conduct
+## Code of Conduct
 
 All contributors are expected to communicate respectfully.
 
