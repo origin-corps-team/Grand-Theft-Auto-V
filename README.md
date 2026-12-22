@@ -15,43 +15,44 @@ GPU Target: ARM Mali-G68 MP4 and comparable mobile GPUs
 
 ## Table of Contents
 
-# 1. [Project Overview](#1-project-overview)
-# 2. [Project Vision](#2-project-vision)
-# 3. [Core Objectives](#3-core-objectives)
-# 4. [Technical Scope](#4-technical-scope)
-# 5. [Platform Architecture](#5-platform-architecture)
-# 6. [Hardware Compatibility](#6-hardware-compatibility)
-# 7. [CPU Architecture & Optimization](#7-cpu-architecture-optimization)
-# 8. [GPU Architecture & Rendering](#8-gpu-architecture-rendering)
-# 9. [Memory Management](#9-memory-management)
-# 10. [Storage & Asset Management](#10-storage-asset-management)
-# 11. [Android Compatibility](#11-android-compatibility)
-# 12. [Graphics Pipeline](#12-graphics-pipeline)
-# 13. [Performance Engineering](#13-performance-engineering)
-# 14. [Input & Control Architecture](#14-input-control-architecture)
-# 15. [Mobile HUD System](#15-mobile-hud-system)
-# 16. [HUD Pack Architecture](#16-hud-pack-architecture)
-# 17. [Touch Input Customization](#17-touch-input-customization)
-# 18. [Display & Resolution Management](#18-display-resolution-management)
-# 19. [Audio Architecture](#19-audio-architecture)
-# 20. [Resource Management](#20-resource-management)
-# 21. [Device Compatibility Strategy](#21-device-compatibility-strategy)
-# 22. [Performance Profiling](#22-performance-profiling)
-# 23. [Testing Methodology](#23-testing-methodology)
-# 24. [Quality Assurance](#24-quality-assurance)
-# 25. [Development Roadmap](#25-development-roadmap)
-# 26. [Repository Structure](#26-repository-structure)
-# 27. [Build & Development Environment](#27-build-development-environment)
-# 28. [Technical Constraints](#28-technical-constraints)
-# 29. [Security & Integrity](#29-security-integrity)
-# 30. [Legal & Intellectual Property](#30-legal-intellectual-property)
-# 31. [Contribution Guidelines](#31-contribution-guidelines)
-# 32. [Project Principles](#32-project-principles)
-# 33. [Future Development](#33-future-development)
-# 34. [Disclaimer](#34-disclaimer)
+1. [Project Overview](#1-project-overview)
+2. [Project Vision](#2-project-vision)
+3. [Core Objectives](#3-core-objectives)
+4. [Technical Scope](#4-technical-scope)
+5. [Platform Architecture](#5-platform-architecture)
+6. [Hardware Compatibility](#6-hardware-compatibility)
+7. [CPU Architecture & Optimization](#7-cpu-architecture--optimization)
+8. [GPU Architecture & Rendering](#8-gpu-architecture--rendering)
+9. [Memory Management](#9-memory-management)
+10. [Storage & Asset Management](#10-storage--asset-management)
+11. [Android Compatibility](#11-android-compatibility)
+12. [Graphics Pipeline](#12-graphics-pipeline)
+13. [Performance Engineering](#13-performance-engineering)
+14. [Input & Control Architecture](#14-input--control-architecture)
+15. [Mobile HUD System](#15-mobile-hud-system)
+16. [HUD Pack Architecture](#16-hud-pack-architecture)
+17. [Touch Input Customization](#17-touch-input-customization)
+18. [Display & Resolution Management](#18-display--resolution-management)
+19. [Audio Architecture](#19-audio-architecture)
+20. [Resource Management](#20-resource-management)
+21. [Device Compatibility Strategy](#21-device-compatibility-strategy)
+22. [Performance Profiling](#22-performance-profiling)
+23. [Testing Methodology](#23-testing-methodology)
+24. [Quality Assurance](#24-quality-assurance)
+25. [Development Roadmap](#25-development-roadmap)
+26. [Repository Structure](#26-repository-structure)
+27. [Build & Development Environment](#27-build--development-environment)
+28. [Technical Constraints](#28-technical-constraints)
+29. [Security & Integrity](#29-security--integrity)
+30. [Legal & Intellectual Property](#30-legal--intellectual-property)
+31. [Contribution Guidelines](#31-contribution-guidelines)
+32. [Project Principles](#32-project-principles)
+33. [Future Development](#33-future-development)
+34. [Disclaimer](#34-disclaimer)
+
 ---
 
-# 1. Project Overview
+1. Project Overview
 
 GTA V Android Port is an independent mobile port development project focused on bringing Grand Theft Auto V gameplay to Android devices through dedicated mobile engineering and hardware-aware optimization.
 
@@ -69,7 +70,7 @@ Important: This repository documents the independent development project. It doe
 
 ---
 
-# 2. Project Vision
+2. Project Vision
 
 The project follows five fundamental principles:
 
@@ -83,7 +84,7 @@ The project is intended to evolve through iterative implementation, benchmarking
 
 ---
 
-# 3. Core Objectives
+3. Core Objectives
 
 ### 3.1 Primary objectives
 
@@ -112,7 +113,7 @@ The project is intended to evolve through iterative implementation, benchmarking
 
 ---
 
-# 4. Technical Scope
+4. Technical Scope
 
 The project is divided into several engineering subsystems.
 
@@ -135,14 +136,15 @@ Each subsystem should have clearly defined responsibilities and interfaces.
 
 ---
 
-# 5. Platform Architecture
+5. Platform Architecture
 
 The target platform is Android on ARM64 devices.
 
 The architecture should separate platform-dependent functionality from portable application logic.
 
-Proposed architectural layers
+**Proposed architectural layers**
 
+```
 GTA V Android Port
 │
 ├── Application Layer
@@ -189,12 +191,13 @@ GTA V Android Port
     ├── Compatibility Checks
     ├── Performance Monitoring
     └── Diagnostics
+```
 
 This is the proposed logical architecture, not a claim that every module currently exists.
 
 ---
 
-# 6. Hardware Compatibility
+6. Hardware Compatibility
 
 The primary compatibility objective is to support mid-range Android devices.
 
@@ -249,7 +252,7 @@ Actual support requirements will be established through testing.
 
 ---
 
-# 7. CPU Architecture & Optimization
+7. CPU Architecture & Optimization
 
 The CPU subsystem must account for the heterogeneous architecture of modern mobile processors.
 
@@ -283,7 +286,7 @@ Optimization decisions should be based on profiling rather than assumptions abou
 
 ---
 
-# 8. GPU Architecture & Rendering
+8. GPU Architecture & Rendering
 
 Mobile GPU compatibility is one of the most important technical challenges.
 
@@ -322,7 +325,7 @@ Driver behavior, extensions, available memory, and actual rendering tests must a
 
 ---
 
-# 9. Memory Management
+9. Memory Management
 
 Mobile devices have stricter memory constraints than desktop gaming systems.
 
@@ -354,17 +357,17 @@ The 8 GB RAM development device provides a useful testing environment, but does 
 
 ---
 
-# 10. Storage & Asset Management
+10. Storage & Asset Management
 
 Storage efficiency is important for installation size, asset distribution, and runtime loading.
 
 The asset pipeline should distinguish between:
 
-# 1. Original source assets.
-# 2. Intermediate processing assets.
-# 3. Optimized runtime assets.
-# 4. Configuration files.
-# 5. Diagnostic and development files.
+1. Original source assets.
+2. Intermediate processing assets.
+3. Optimized runtime assets.
+4. Configuration files.
+5. Diagnostic and development files.
 
 ### 10.1 Asset optimization
 
@@ -397,7 +400,7 @@ CRC errors and incomplete downloads should be treated as distribution or data-in
 
 ---
 
-# 11. Android Compatibility
+11. Android Compatibility
 
 Android integration must account for differences across Android releases and device manufacturers.
 
@@ -419,12 +422,13 @@ Android compatibility should be tested on actual devices.
 
 ---
 
-# 12. Graphics Pipeline
+12. Graphics Pipeline
 
 The graphics pipeline should be designed around mobile hardware limitations.
 
-Proposed stages:
+**Proposed stages:**
 
+```
 Application State
        |
        v
@@ -444,6 +448,7 @@ Frame Presentation
        |
        v
 Performance Measurement
+```
 
 The actual rendering pipeline will depend on the selected porting technology and graphics backend.
 
@@ -459,7 +464,7 @@ Potential optimization areas include:
 
 ---
 
-# 13. Performance Engineering
+13. Performance Engineering
 
 Performance is not defined by average FPS alone.
 
@@ -483,18 +488,18 @@ A stable implementation must also consider frame-time consistency, input respons
 
 The project should prioritize:
 
-# 1. Stability.
-# 2. Consistent frame pacing.
-# 3. Responsive controls.
-# 4. Predictable memory usage.
-# 5. Efficient resource loading.
-# 6. Visual quality within available hardware limits.
+1. Stability.
+2. Consistent frame pacing.
+3. Responsive controls.
+4. Predictable memory usage.
+5. Efficient resource loading.
+6. Visual quality within available hardware limits.
 
 Performance improvements must be measured against reproducible baselines.
 
 ---
 
-# 14. Input & Control Architecture
+14. Input & Control Architecture
 
 Mobile interaction requires a dedicated input architecture.
 
@@ -518,7 +523,7 @@ This separation is fundamental to supporting multiple HUD packs without duplicat
 
 ---
 
-# 15. Mobile HUD System
+15. Mobile HUD System
 
 The mobile HUD is a dedicated subsystem within the Android port.
 
@@ -540,6 +545,7 @@ These are two independent visual designs, not two different gameplay implementat
 
 ### 15.2 HUD architecture
 
+```
 HUD System
 │
 ├── HUD Manager
@@ -569,10 +575,11 @@ HUD System
     ├── Custom Positions
     ├── Custom Sizes
     └── Saved Preferences
+```
 
 ---
 
-# 16. HUD Pack Architecture
+16. HUD Pack Architecture
 
 Two independent HUD packs will be developed.
 
@@ -596,18 +603,19 @@ Pack names will be determined later.
 
 When a user selects a HUD pack:
 
-# 1. The selected pack is identified.
-# 2. Its corresponding visual assets are loaded.
-# 3. Its default layout is applied if no saved customization exists.
-# 4. The shared control system processes user input.
-# 5. User modifications can be saved.
+1. The selected pack is identified.
+2. Its corresponding visual assets are loaded.
+3. Its default layout is applied if no saved customization exists.
+4. The shared control system processes user input.
+5. User modifications can be saved.
 
 ### 16.2 Customization persistence
 
 User configuration should persist across application restarts.
 
-A proposed configuration structure:
+**Example configuration structure:**
 
+```
 {
   "selected_pack": "pack_1",
   "layout": {
@@ -628,6 +636,7 @@ A proposed configuration structure:
     }
   }
 }
+```
 
 Coordinates are intended to be normalized to the usable display area rather than stored as fixed pixel positions.
 
@@ -635,7 +644,7 @@ This example is a proposed schema, not a finalized button mapping.
 
 ---
 
-# 17. Touch Input Customization
+17. Touch Input Customization
 
 The customization system should support:
 
@@ -658,7 +667,7 @@ Multi-touch behavior must be tested to ensure simultaneous controls can be used 
 
 ---
 
-# 18. Display & Resolution Management
+18. Display & Resolution Management
 
 Android devices have different screen dimensions, aspect ratios, pixel densities, and display cutouts.
 
@@ -680,7 +689,7 @@ The two HUD packs should retain their intended appearance while adapting to diff
 
 ---
 
-# 19. Audio Architecture
+19. Audio Architecture
 
 Audio integration should account for Android audio behavior and the requirements of the underlying game implementation.
 
@@ -698,7 +707,7 @@ Audio implementation must be evaluated independently from HUD performance.
 
 ---
 
-# 20. Resource Management
+20. Resource Management
 
 The project should use a centralized resource management strategy.
 
@@ -717,7 +726,7 @@ For the HUD subsystem specifically, switching between packs should not require p
 
 ---
 
-# 21. Device Compatibility Strategy
+21. Device Compatibility Strategy
 
 The project is intended for a broader mid-range Android device category.
 
@@ -765,7 +774,7 @@ These profiles should guide configuration, not falsely guarantee compatibility.
 
 ---
 
-# 22. Performance Profiling
+22. Performance Profiling
 
 Performance analysis should be part of the development lifecycle.
 
@@ -797,7 +806,7 @@ Results should be reproducible and comparable.
 
 ---
 
-# 23. Testing Methodology
+23. Testing Methodology
 
 Testing should cover individual components and the integrated application.
 
@@ -838,7 +847,7 @@ Evaluate:
 
 ---
 
-# 24. Quality Assurance
+24. Quality Assurance
 
 The project should follow a structured validation process.
 
@@ -859,7 +868,7 @@ A feature should be considered complete after implementation and appropriate tes
 
 ---
 
-# 25. Development Roadmap
+25. Development Roadmap
 
 The roadmap is divided into engineering phases.
 
@@ -935,10 +944,11 @@ Phase 8 — Release Preparation
 
 ---
 
-# 26. Repository Structure
+26. Repository Structure
 
 The following structure is a proposed organization. Directories should be introduced as their corresponding implementations are developed.
 
+```
 GTA-V-Android-Port/
 │
 ├── README.md
@@ -1011,11 +1021,12 @@ GTA-V-Android-Port/
 │
 └── .github/
     ├── ISSUE_TEMPLATE/
-    └── workflows/
+    └── workflows
+```/
 
 ---
 
-# 27. Build & Development Environment
+27. Build & Development Environment
 
 The development environment will be finalized after selecting the underlying porting technology.
 
@@ -1036,7 +1047,7 @@ Native dependencies and graphics libraries will be selected based on verified co
 
 ---
 
-# 28. Technical Constraints
+28. Technical Constraints
 
 The project acknowledges several major challenges.
 
@@ -1068,7 +1079,7 @@ The project must respect the applicable intellectual property rights and distrib
 
 ---
 
-# 29. Security & Integrity
+29. Security & Integrity
 
 Security and data integrity are important throughout development.
 
@@ -1087,7 +1098,7 @@ Release artifacts should have verifiable checksums.
 
 ---
 
-# 30. Legal & Intellectual Property
+30. Legal & Intellectual Property
 
 This is an independent, unofficial development project.
 
@@ -1103,7 +1114,7 @@ All third-party libraries, tools, and dependencies must comply with their respec
 
 ---
 
-# 31. Contribution Guidelines
+31. Contribution Guidelines
 
 Contributions should prioritize:
 
@@ -1116,19 +1127,19 @@ Contributions should prioritize:
 
 Suggested contribution workflow
 
-# 1. Identify an issue or development objective.
-# 2. Review the relevant subsystem.
-# 3. Prepare an isolated implementation.
-# 4. Validate the changes.
-# 5. Document relevant technical decisions.
-# 6. Submit a pull request.
-# 7. Address review feedback.
+1. Identify an issue or development objective.
+2. Review the relevant subsystem.
+3. Prepare an isolated implementation.
+4. Validate the changes.
+5. Document relevant technical decisions.
+6. Submit a pull request.
+7. Address review feedback.
 
 Contributors should avoid submitting unverified compatibility claims or benchmark results.
 
 ---
 
-# 32. Project Principles
+32. Project Principles
 
 The project follows these engineering principles:
 
@@ -1150,7 +1161,7 @@ Honest validation: Planned functionality must not be represented as completed fu
 
 ---
 
-# 33. Future Development
+33. Future Development
 
 Potential future engineering directions include:
 
@@ -1169,7 +1180,7 @@ Future additions will be evaluated based on technical feasibility, licensing, an
 
 ---
 
-# 34. Disclaimer
+34. Disclaimer
 
 This project is an independent, unofficial GTA V Android port development initiative.
 
@@ -1183,7 +1194,7 @@ No claim of universal Android compatibility or guaranteed gameplay performance i
 
 ---
 
-Project Philosophy
+## Project Philosophy
 
 Build for mobile. Optimize for real hardware. Design for compatibility. Validate everything.
 
