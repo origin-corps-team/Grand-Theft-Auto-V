@@ -1,70 +1,108 @@
-name: Upload Buzzheavier file to Release
+name: Validate Buzzheavier archive
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/buzzheavier-release-upload.yml"
   workflow_dispatch:
     inputs:
-      release_tag:
-        description: "Existing release tag, or a new tag to create"
-        required: true
-        default: "downloads"
-        type: string
       asset_name:
-        description: "Filename to use in Release Assets (.zip or .7z)"
+        description: "Archive filename (.7z)"
         required: true
-        default: "Grand Theft Auto V.zip"
+        default: "Grand Theft Auto V.7z"
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: buzzheavier-release-${{ github.ref }}
+  group: buzzheavier-archive-validation
   cancel-in-progress: false
 
 jobs:
-  download-and-upload:
+  download-test-extract:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
-      - name: Validate inputs and secret
+      - name: Install 7-Zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+
+      - name: Show runner disk capacity
+        run: |
+          echo "Disk space before download:"
+          df -h
+          echo "Filesystem:"
+          lsblk
+
+      - name: Download archive
         shell: bash
         env:
           DOWNLOAD_URL: ${{ secrets.BUZZHEAVIER_URL }}
-          ASSET_NAME: ${{ inputs.asset_name }}
+          ASSET_NAME: ${{ inputs.asset_name || 'Grand Theft Auto V.7z' }}
         run: |
           set -euo pipefail
           if [[ -z "$DOWNLOAD_URL" ]]; then
-            echo "::error::Repository secret BUZZHEAVIER_URL is not configured."
+            echo "::error::Repository secret BUZZHEAVIER_URL is missing."
             exit 1
           fi
-          if [[ "$ASSET_NAME" == */* || "$ASSET_NAME" == *\\* || "$ASSET_NAME" == "." || "$ASSET_NAME" == ".." ]]; then
-            echo "::error::Enter a filename only, without folders."
-            exit 1
-          fi
-          case "$ASSET_NAME" in
-            *.zip|*.7z) ;;
-            *) echo "::error::Filename must end in .zip or .7z."; exit 1 ;;
-          esac
-
-      - name: Download exactly one file
-        shell: bash
-        env:
-          DOWNLOAD_URL: ${{ secrets.BUZZHEAVIER_URL }}
-          ASSET_NAME: ${{ inputs.asset_name }}
-        run: |
-          set -euo pipefail
           curl --fail --location --retry 3 --retry-delay 5 \
             --output "$ASSET_NAME" "$DOWNLOAD_URL"
           test -s "$ASSET_NAME"
-          echo "Downloaded one file: $ASSET_NAME"
+          echo "Downloaded archive:"
           ls -lh -- "$ASSET_NAME"
+          echo "Disk space after download:"
+          df -h
 
-      - name: Create or update GitHub Release and upload asset
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ inputs.release_tag }}
-          name: ${{ inputs.release_tag }}
-          files: ${{ inputs.asset_name }}
-          fail_on_unmatched_files: true
-          overwrite_files: true
+      - name: Test archive integrity
+        shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ASSET_NAME: ${{ inputs.asset_name || 'Grand Theft Auto V.7z' }}
+        run: |
+          set -euo pipefail
+          7z t "$ASSET_NAME" | tee archive-test.log
+          echo "7-Zip integrity test passed."
+
+      - name: Check extraction space
+        id: space
+        shell: bash
+        env:
+          ASSET_NAME: ${{ inputs.asset_name || 'Grand Theft Auto V.7z' }}
+        run: |
+          set -euo pipefail
+          required_bytes=$(7z l -slt "$ASSET_NAME" | awk '/^Size = [0-9]+$/ { total += $3 } END { printf "%.0f", total }')
+          available_bytes=$(df -B1 --output=avail . | tail -n 1 | tr -d ' ')
+          reserve_bytes=$((5 * 1024 * 1024 * 1024))
+          echo "Estimated extracted bytes: $required_bytes"
+          echo "Available bytes: $available_bytes"
+          echo "Safety reserve: $reserve_bytes"
+          if (( available_bytes < required_bytes + reserve_bytes )); then
+            echo "::error::Not enough free disk space for a safe full extraction."
+            exit 1
+          fi
+
+      - name: Extract archive and verify completion
+        shell: bash
+        env:
+          ASSET_NAME: ${{ inputs.asset_name || 'Grand Theft Auto V.7z' }}
+        run: |
+          set -euo pipefail
+          mkdir -p extracted
+          7z x "$ASSET_NAME" -oextracted -y | tee extraction.log
+          echo "Extraction completed."
+          find extracted -type f | wc -l
+          du -sh extracted
+          df -h
+
+      - name: Upload diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-validation-logs
+          path: |
+            archive-test.log
+            extraction.log
+          if-no-files-found: ignore
+          retention-days: 7
