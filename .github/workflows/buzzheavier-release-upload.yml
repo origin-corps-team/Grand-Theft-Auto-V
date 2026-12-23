@@ -1,0 +1,70 @@
+name: Upload Buzzheavier file to Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing release tag, or a new tag to create"
+        required: true
+        default: "downloads"
+        type: string
+      asset_name:
+        description: "Filename to use in Release Assets (.zip or .7z)"
+        required: true
+        default: "Grand Theft Auto V.zip"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: buzzheavier-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  download-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate inputs and secret
+        shell: bash
+        env:
+          DOWNLOAD_URL: ${{ secrets.BUZZHEAVIER_URL }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$DOWNLOAD_URL" ]]; then
+            echo "::error::Repository secret BUZZHEAVIER_URL is not configured."
+            exit 1
+          fi
+          if [[ "$ASSET_NAME" == */* || "$ASSET_NAME" == *\\* || "$ASSET_NAME" == "." || "$ASSET_NAME" == ".." ]]; then
+            echo "::error::Enter a filename only, without folders."
+            exit 1
+          fi
+          if [[ ! "$ASSET_NAME" =~ ^[A-Za-z0-9._ -]+\\.(zip|7z)$ ]]; then
+            echo "::error::Filename must end in .zip or .7z and use ordinary filename characters."
+            exit 1
+          fi
+
+      - name: Download exactly one file
+        shell: bash
+        env:
+          DOWNLOAD_URL: ${{ secrets.BUZZHEAVIER_URL }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 5 \
+            --output "$ASSET_NAME" "$DOWNLOAD_URL"
+          test -s "$ASSET_NAME"
+          echo "Downloaded one file: $ASSET_NAME"
+          ls -lh -- "$ASSET_NAME"
+
+      - name: Create or update GitHub Release and upload asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: ${{ inputs.release_tag }}
+          files: ${{ inputs.asset_name }}
+          fail_on_unmatched_files: true
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
