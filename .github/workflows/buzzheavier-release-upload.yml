@@ -44,9 +44,6 @@ jobs:
             *.zip|*.7z) ;;
             *) echo "::error::Filename must end in .zip or .7z."; exit 1 ;;
           esac
-            echo "::error::Filename must end in .zip or .7z and use ordinary filename characters."
-            exit 1
-          fi
 
       - name: Download exactly one file
         shell: bash
