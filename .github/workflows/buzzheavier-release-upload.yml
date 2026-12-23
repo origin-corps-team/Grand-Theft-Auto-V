@@ -40,7 +40,10 @@ jobs:
             echo "::error::Enter a filename only, without folders."
             exit 1
           fi
-          if [[ ! "$ASSET_NAME" =~ ^[A-Za-z0-9._ -]+\\.(zip|7z)$ ]]; then
+          case "$ASSET_NAME" in
+            *.zip|*.7z) ;;
+            *) echo "::error::Filename must end in .zip or .7z."; exit 1 ;;
+          esac
             echo "::error::Filename must end in .zip or .7z and use ordinary filename characters."
             exit 1
           fi
